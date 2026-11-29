@@ -15,6 +15,9 @@
     for (const element of shop.querySelectorAll("[data-shop-en]")) {
       element.textContent = element.dataset[`shop${language[0].toUpperCase()}${language.slice(1)}`] || element.dataset.shopEn;
     }
+    for (const element of shop.querySelectorAll("[data-shop-alt-en]")) {
+      element.alt = element.dataset[`shopAlt${language[0].toUpperCase()}${language.slice(1)}`] || element.dataset.shopAltEn;
+    }
     for (const element of shop.querySelectorAll("[data-shop-aria-en]")) {
       element.setAttribute("aria-label", element.dataset[`shopAria${language[0].toUpperCase()}${language.slice(1)}`] || element.dataset.shopAriaEn);
     }
