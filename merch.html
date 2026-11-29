@@ -916,7 +916,7 @@ if (!consent) $("#privacy").showModal();
 // Cards (assets/sunny-home/shop.js) write the same "sunnyCart" storage: refresh the drawer after adding.
 document.addEventListener("submit", (e) => {
   if (!e.target.matches("[data-shop-cart]")) return;
-  setTimeout(() => { try { cart = JSON.parse(localStorage.getItem("sunnyCart")) || []; } catch (err) {} renderCart(); }, 0);
+  setTimeout(() => { try { cart = JSON.parse(localStorage.getItem("sunnyCart")) || []; } catch (err) {} renderCart(); if (e.target.querySelector('input[name="variant"]:checked')) $("#cart").showModal(); }, 0);
 });
 window.addEventListener("hashchange", () => {
   if (location.hash === "#cart") { try { cart = JSON.parse(localStorage.getItem("sunnyCart")) || []; } catch (err) {} renderCart(); $("#cart").showModal(); }
@@ -930,6 +930,6 @@ if (byId(location.hash.slice(1))) openProduct(location.hash.slice(1));
 else if (location.hash === "#cart") $("#cart").showModal();
 })();
 </script>
-<script src="assets/sunny-home/shop.js?v=20261129-merch-cards" defer></script>
+<script src="assets/sunny-home/shop.js?v=20261129-open-cart" defer></script>
 </body>
 </html>
