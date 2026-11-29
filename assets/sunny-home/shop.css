@@ -71,3 +71,26 @@
 .merch-page .sunny-shop {padding-top: 125px; min-height: 80vh;}
 @media (max-width: 1199px) {.sunny-shop__grid {grid-template-columns: repeat(2, minmax(0, 1fr));}.sunny-shop-card__title {font-size: 28px;}}
 @media (max-width: 639px) {.sunny-shop {padding: 44px 16px;}.sunny-shop__grid {grid-template-columns: 1fr; gap: 22px;}.sunny-shop__toolbar {gap: 12px;}.sunny-shop__filters {width: 100%; gap: 6px;}.sunny-shop__filters button {flex: 1; padding-inline: 10px; font-size: 10px;}.sunny-shop-card__body {min-height: 280px;}.merch-page .sunny-shop {padding-top: 105px;}}
+
+/* Home page: compact preview cards (details, sizes and cart live on merch.html). */
+.sunny-shop--mini .sunny-shop__inner {text-align: center;}
+.sunny-shop--mini .sunny-shop__intro {margin-inline: auto; margin-bottom: 40px;}
+.sunny-mini__grid {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; text-align: left;}
+.sunny-mini-card {display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--shop-border); border-radius: 16px; background: var(--shop-card); transition: border-color .25s, transform .25s;}
+.sunny-mini-card:hover {border-color: var(--shop-gold); transform: translateY(-3px);}
+.sunny-mini-card__media {position: relative; display: block; aspect-ratio: 1; background: var(--shop-stage); overflow: hidden;}
+.sunny-mini-card__img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6%; transition: opacity .35s, transform .6s;}
+.sunny-mini-card__img--alt {opacity: 0;}
+.sunny-mini-card:hover .sunny-mini-card__img--alt, .sunny-mini-card:focus-visible .sunny-mini-card__img--alt {opacity: 1;}
+.sunny-mini-card:hover .sunny-mini-card__img:not(.sunny-mini-card__img--alt), .sunny-mini-card:focus-visible .sunny-mini-card__img:not(.sunny-mini-card__img--alt) {opacity: 0;}
+.sunny-mini-card__badge {position: absolute; z-index: 1; top: 14px; left: 14px; padding: 5px 10px; border-radius: 20px; background: #15120f; color: var(--shop-cream); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;}
+.sunny-mini-card__body {display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 20px;}
+.sunny-mini-card__design {color: var(--shop-gold); font-size: 10px; letter-spacing: .16em; text-transform: uppercase;}
+.sunny-mini-card__title {color: var(--shop-cream); font: 400 20px/1.2 var(--shop-display);}
+.sunny-mini-card__price {color: var(--shop-muted); font-size: 14px;}
+.sunny-mini__note {margin: 44px 0 16px; color: var(--shop-muted); font: 400 13px/1 var(--shop-display); letter-spacing: .16em; text-transform: uppercase;}
+.sunny-mini__cta {display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 30px; border-radius: 30px; background: var(--shop-cream); color: var(--shop-bg) !important; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; transition: background-color .2s;}
+.sunny-mini__cta:hover {background: var(--shop-gold);}
+.sunny-mini__cta svg {width: 18px; height: 18px;}
+@media (max-width: 980px) {.sunny-mini__grid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;}}
+@media (max-width: 639px) {.sunny-mini-card__body {padding: 14px 14px 16px;}.sunny-mini-card__title {font-size: 17px;}.sunny-mini-card__badge {top: 10px; left: 10px;}}
