@@ -23,9 +23,10 @@
     }
     let visible = 0;
     for (const card of cards) {
-      card.hidden = selectedFilter !== "all" && card.dataset.shopCategory !== selectedFilter;
+      // pages without their own filter buttons (merch.html) filter the cards themselves
+      if (filters.length) card.hidden = selectedFilter !== "all" && card.dataset.shopCategory !== selectedFilter;
       if (!card.hidden) visible++;
-      const formatter = language === "de" ? new Intl.NumberFormat("de-DE", {style: "currency", currency: "EUR"}) : money;
+      const formatter = language === "en" ? money : new Intl.NumberFormat(language === "de" ? "de-DE" : "is-IS", {style: "currency", currency: "EUR"});
       card.querySelector("[data-shop-price]").textContent = formatter.format(Number(card.dataset.shopPrice));
     }
     count.textContent = language === "de" ? `${visible} Artikel` : language === "is" ? `${visible} vörur` : `${visible} ${visible === 1 ? "item" : "items"}`;
