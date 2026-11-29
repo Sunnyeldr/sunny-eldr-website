@@ -13,7 +13,7 @@
 <meta property="og:title" content="Sunny ELDR Merch | Wear the North">
 <meta property="og:description" content="Official Sunny ELDR merchandise. Dark Nordic streetwear, quiet from the front, loud from behind.">
 <meta property="og:url" content="https://sunnyeldr.com/merch.html">
-<meta property="og:image" content="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/hf_20261031_100602_4e12250d-91e9-4853-bd91-bd1260d2499f.png?v=1793441235&amp;width=1200">
+<meta property="og:image" content="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/eldr-break-the-silence-tee-back.png?v=1795963842&amp;width=1200">
 <meta property="og:image:alt" content="BREAK THE SILENCE oversized tee with large Sunny ELDR back print">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e0e0f">
@@ -127,7 +127,7 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
   color-scheme:dark;
   --bg:#0e0e0f;--surface:#161719;--surface2:#1e1f22;--line:#eee6d71f;--line2:#eee6d740;
   --fg:#eee6d7;--muted:#b4ab9f;--accent:#d7af80;--ink:#15120f;
-  --stone:radial-gradient(ellipse at 50% 30%,#f3eee5,#ddd6c9 78%);
+  --stone:radial-gradient(ellipse at 50% 32%,#57524b,#2f2c29 82%);
   --display:Cinzel,Georgia,serif;--wordmark:"Sunny ELDR Wordmark",Cinzel,Georgia,serif;
   --sans:"DM Sans",system-ui,sans-serif;--max:1180px;
 }
@@ -178,7 +178,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .hero-facts li::before{content:"ᛋ";margin-right:8px;color:var(--accent);font-family:var(--wordmark)}
 .hero-art{position:relative;aspect-ratio:1/1.02}
-.hero-art img{position:absolute;object-fit:cover;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 70px #000a}
+.hero-art img{position:absolute;object-fit:contain;padding:6%;background:var(--stone);border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 70px #000a}
 .hero-art .a{inset:0 16% 8% 0;width:84%;height:92%}
 .hero-art .b{right:0;bottom:0;width:44%;aspect-ratio:1;border-color:var(--line2)}
 .hero-tag{position:absolute;left:18px;top:18px;padding:7px 12px;border-radius:999px;background:#0e0e0fd9;border:1px solid var(--line2);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
@@ -194,7 +194,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
 .card{display:flex;flex-direction:column;min-width:0}
 .card-media{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--stone)}
-.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%;mix-blend-mode:multiply;transition:opacity .35s,transform .6s}
+.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%;mix-blend-mode:normal;transition:opacity .35s,transform .6s}
 .card-media img.photo{object-fit:cover;padding:0;mix-blend-mode:normal}
 .card-media img.alt{opacity:0}
 .card-media img.fill,.pd-main img.fill,.thumbs img.fill,.line-img img.fill{object-fit:cover;padding:0}
@@ -212,7 +212,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 .feature{background:var(--surface);border-block:1px solid var(--line)}
 .feature-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .feature-media{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;align-items:end}
-.feature-media img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.feature-media img{width:100%;aspect-ratio:1;object-fit:contain;padding:7%;background:var(--stone);border-radius:14px;border:1px solid var(--line)}
 .feature-media img:first-child{aspect-ratio:4/5}
 .feature h2{margin:12px 0 16px;font-size:clamp(28px,3.8vw,48px);line-height:1.1}
 .feature p{max-width:46ch;margin:0 0 14px;color:var(--muted)}
@@ -266,12 +266,12 @@ dialog::backdrop{background:#000000b3;backdrop-filter:blur(3px)}
 .pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 .pd-gallery{position:relative;padding:18px;background:var(--bg)}
 .pd-main{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--stone)}
-.pd-main img{width:100%;height:100%;object-fit:contain;padding:7%;mix-blend-mode:multiply}
+.pd-main img{width:100%;height:100%;object-fit:contain;padding:7%;mix-blend-mode:normal}
 .pd-main img.photo{object-fit:cover;padding:0;mix-blend-mode:normal}
 .thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
 .thumbs button{flex:none;width:66px;height:66px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--stone)}
 .thumbs button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.thumbs img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:multiply}
+.thumbs img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:normal}
 .thumbs img.photo{object-fit:cover;padding:0;mix-blend-mode:normal}
 .pd-info{padding:clamp(22px,3vw,40px);overflow-y:auto;max-height:calc(100dvh - 34px)}
 .pd-info h2{margin:8px 0 10px;font-size:clamp(26px,3vw,36px);line-height:1.12}
@@ -303,7 +303,7 @@ th{color:var(--fg);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .cart-empty{padding:50px 0;text-align:center;color:var(--muted)}
 .line{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
 .line-img{width:76px;height:92px;border-radius:10px;overflow:hidden;background:var(--stone)}
-.line-img img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:multiply}
+.line-img img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:normal}
 .line b{display:block;font:400 16px/1.2 var(--display)}
 .line small{color:var(--muted)}
 .qty{display:inline-flex;align-items:center;margin-top:9px;border:1px solid var(--line2);border-radius:999px}
@@ -403,8 +403,8 @@ th{color:var(--fg);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
         </ul>
       </div>
       <div class="hero-art">
-        <img class="a" src="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/hf_20261031_100602_4e12250d-91e9-4853-bd91-bd1260d2499f.png?v=1793441235&width=1100" alt="BREAK THE SILENCE oversized tee, back print" fetchpriority="high">
-        <img class="b" src="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/hf_20261101_124324_d1737bfe-5726-4761-aad7-8c52845ccbc1.png?v=1793537220&width=600" alt="STILL HERE hoodie, back print">
+        <img class="a" src="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/eldr-break-the-silence-tee-back.png?v=1795963842&width=1100" alt="BREAK THE SILENCE oversized tee, back print" fetchpriority="high">
+        <img class="b" src="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/eldr-still-here-hoodie-back.png?v=1795963771&width=600" alt="STILL HERE hoodie, back print">
         <span class="hero-tag">BREAK THE SILENCE</span>
       </div>
     </div>
@@ -423,8 +423,8 @@ th{color:var(--fg);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
   <section class="section feature">
     <div class="wrap feature-inner">
       <div class="feature-media">
-        <img src="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/hf_20261101_124324_d1737bfe-5726-4761-aad7-8c52845ccbc1.png?v=1793537220&width=900" alt="STILL HERE hoodie, back" loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/hf_20261101_124326_204e3a1c-95ee-4f33-b7fd-69b1d2f97af8.png?v=1793537221&width=600" alt="STILL HERE hoodie, front" loading="lazy">
+        <img src="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/eldr-still-here-hoodie-back.png?v=1795963771&width=900" alt="STILL HERE hoodie, back" loading="lazy">
+        <img src="https://cdn.shopify.com/s/files/1/1120/1986/5990/files/eldr-still-here-hoodie-sleeve.png?v=1795970404&width=600" alt="STILL HERE hoodie, sleeve with Æ mark" loading="lazy">
       </div>
       <div>
         <p class="eyebrow">STILL HERE · Hoodie</p>
@@ -545,10 +545,8 @@ const PRODUCTS = [
    handle:"break-the-silence-oversized-tee",
    images:[
      {f:"eldr-break-the-silence-tee-back.png?v=1795963842",l:V.back},
-     {f:"eldr-break-the-silence-tee-front.png?v=1795963850",l:V.front},
-     {f:"hf_20261031_100602_4e12250d-91e9-4853-bd91-bd1260d2499f.png?v=1793441235",l:V.worn,photo:1},
-     {f:"hf_20261031_100905_17b3a83c-9b5b-4fbe-be74-69b01c365ede.png?v=1793441365",l:V.wornF,photo:1}],
-   hover:2,
+     {f:"eldr-break-the-silence-tee-front.png?v=1795963850",l:V.front}],
+   hover:1,
    desc:{en:"Oversized high-neck tee in 100% organic cotton. Small ELDR rune on the chest. Across the entire back: Sunny’s portrait in ink, paint and scratches – with BREAK THE SILENCE beneath it.",
          de:"Oversized-Shirt mit hohem Kragen aus 100 % Bio-Baumwolle. Kleine ELDR-Rune auf der Brust. Über den gesamten Rücken: Sunnys Porträt in Tinte, Farbe und Kratzern – darunter BREAK THE SILENCE."},
    fit:{en:"Runs large. Order one size down for a regular fit.",de:"Fällt groß aus. Für eine normale Passform eine Größe kleiner bestellen."},
@@ -560,10 +558,8 @@ const PRODUCTS = [
    images:[
      {f:"eldr-still-here-hoodie-back.png?v=1795963771",l:V.back},
      {f:"eldr-still-here-hoodie-front.png?v=1795963827",l:V.front},
-     {f:"hf_20261101_124324_d1737bfe-5726-4761-aad7-8c52845ccbc1.png?v=1793537220",l:V.worn,photo:1},
-     {f:"hf_20261101_124326_204e3a1c-95ee-4f33-b7fd-69b1d2f97af8.png?v=1793537221",l:V.wornF,photo:1},
-     {f:"hf_20261101_130228_aa8b2b8b-4dbe-4f83-9efa-f42a459ee421.png?v=1793539391",l:V.sleeve,photo:1}],
-   hover:2,
+     {f:"eldr-still-here-hoodie-sleeve.png?v=1795970404",l:V.sleeve}],
+   hover:1,
    desc:{en:"Heavy black pullover hoodie. Small ELDR mark on the chest, Æ mark on the left sleeve. Across the back: Sunny’s face, half buried behind a curtain of running paint – with STILL HERE beneath it.",
          de:"Schwerer schwarzer Hoodie. Kleines ELDR-Zeichen auf der Brust, Æ am linken Ärmel. Auf dem Rücken: Sunnys Gesicht, halb verborgen hinter einem Vorhang aus laufender Farbe – darunter STILL HERE."},
    fit:{en:"Runs small. Order one size up for the perfect fit.",de:"Fällt klein aus. Für die perfekte Passform eine Größe größer bestellen."},
