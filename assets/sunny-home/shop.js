@@ -65,6 +65,8 @@
         return;
       }
       status.replaceChildren(`${text.added(choice.dataset.shopSize)} `, Object.assign(document.createElement("a"), {href: "merch.html#cart", textContent: text.view}));
+      // Pages without their own cart drawer (home page): open the cart on the merch page right away.
+      if (!document.getElementById("cart")) window.location.assign("merch.html#cart");
     });
     form.addEventListener("change", () => { form.querySelector("[data-shop-status]").textContent = ""; });
   }
