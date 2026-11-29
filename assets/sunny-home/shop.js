@@ -35,17 +35,34 @@
       render();
     });
   }
-  for (const form of shop.querySelectorAll("[data-shop-checkout]")) {
+  const cartText = {
+    en: {pick: "Choose a size first.", added: size => `${size} added to your cart.`, view: "View cart"},
+    de: {pick: "Wähle zuerst eine Größe.", added: size => `${size} liegt im Warenkorb.`, view: "Zum Warenkorb"},
+    is: {pick: "Veldu fyrst stærð.", added: size => `${size} er komin í körfuna.`, view: "Skoða körfu"}
+  };
+  // same cart storage as merch.html, so the items show up in the cart there
+  for (const form of shop.querySelectorAll("[data-shop-cart]")) {
+    form.noValidate = true;
     form.addEventListener("submit", event => {
       event.preventDefault();
-      const variant = form.elements.namedItem("variant").value;
-      if (!/^\d+$/.test(variant)) return;
-      window.location.assign(`https://shop.sunnyeldr.com/cart/${variant}:1`);
+      const text = cartText[locale()];
+      const status = form.querySelector("[data-shop-status]");
+      const choice = form.querySelector('input[name="variant"]:checked');
+      if (!choice || !/^\d+$/.test(choice.value)) { status.textContent = text.pick; return; }
+      const product = form.closest("[data-shop-category]").id;
+      let cart;
+      try {
+        cart = JSON.parse(localStorage.getItem("sunnyCart")) || [];
+        const line = cart.find(item => item.v === choice.value);
+        if (line) line.q++; else cart.push({v: choice.value, p: product, s: choice.dataset.shopSize, q: 1});
+        localStorage.setItem("sunnyCart", JSON.stringify(cart));
+      } catch (error) {
+        window.location.assign(`https://shop.sunnyeldr.com/cart/${choice.value}:1`);
+        return;
+      }
+      status.replaceChildren(`${text.added(choice.dataset.shopSize)} `, Object.assign(document.createElement("a"), {href: "merch.html#cart", textContent: text.view}));
     });
-  }
-  if (location.hash) {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target?.matches("[data-shop-category]")) target.querySelector("details").open = true;
+    form.addEventListener("change", () => { form.querySelector("[data-shop-status]").textContent = ""; });
   }
   new MutationObserver(render).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
   window.addEventListener("sunny:languagechange", render);

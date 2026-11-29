@@ -848,6 +848,7 @@ document.addEventListener("click", (e) => {
   else if (el.id === "checkout" && !cart.length) $("#cart").close();
 });
 $("#product").addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+$("#cart").addEventListener("close", () => { if (location.hash === "#cart") history.replaceState(null, "", location.pathname + location.search); });
 
 // same storage keys as the main site, so language and consent carry over between pages
 const official = /^(?:www\.)?sunnyeldr\.com$/.test(location.hostname);
@@ -867,6 +868,7 @@ setLang(["en", "de", "is"].includes(storedLang) ? storedLang : ["de", "is"].incl
 if (consent === "accepted") applyConsent();
 if (!consent) $("#privacy").showModal();
 if (byId(location.hash.slice(1))) openProduct(location.hash.slice(1));
+else if (location.hash === "#cart") $("#cart").showModal();
 })();
 </script>
 </body>
