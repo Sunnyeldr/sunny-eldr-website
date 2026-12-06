@@ -27,7 +27,7 @@
       if (filters.length) card.hidden = selectedFilter !== "all" && card.dataset.shopCategory !== selectedFilter;
       if (!card.hidden) visible++;
       const formatter = language === "en" ? money : new Intl.NumberFormat(language === "de" ? "de-DE" : "is-IS", {style: "currency", currency: "EUR"});
-      card.querySelector("[data-shop-price]").textContent = formatter.format(Number(card.dataset.shopPrice));
+      card.querySelector("[data-shop-price]").textContent = formatter.format(Number(card.querySelector('input[name="variant"]:checked')?.dataset.shopPriceValue || card.dataset.shopPrice));
     }
     count.textContent = language === "de" ? `${visible} Artikel` : language === "is" ? `${visible} vörur` : `${visible} ${visible === 1 ? "item" : "items"}`;
     for (const filter of filters) filter.setAttribute("aria-pressed", String(filter.dataset.shopFilter === selectedFilter));
@@ -68,7 +68,7 @@
       // Pages without their own cart drawer (home page): open the cart on the merch page right away.
       if (!document.getElementById("cart")) window.location.assign("merch.html#cart");
     });
-    form.addEventListener("change", () => { form.querySelector("[data-shop-status]").textContent = ""; });
+    form.addEventListener("change", () => { form.querySelector("[data-shop-status]").textContent = ""; render(); });
   }
   new MutationObserver(render).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
   window.addEventListener("sunny:languagechange", render);
