@@ -23,8 +23,9 @@
 .sunny-cd__grid {grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 960px; margin-inline: auto;}
 .sunny-cd .sunny-mini-card__media {aspect-ratio:451/400;}
 .sunny-cd__cover {display:block; width:100%; height:100%; object-fit:contain;}
-.sunny-cd__buy {color:var(--shop-cream); font-weight:700; margin-top:.4em;}
-.sunny-cd__all {justify-content:center; margin-top:28px; padding-block:8px; line-height:1.3;}
+.sunny-cd__price {color:var(--shop-cream); font-weight:700; margin-top:.4em;}
+.sunny-cd__note {margin:20px auto 0; color:var(--shop-muted); font-size:.875rem;}
+.sunny-cd__all {justify-content:center; margin-top:16px; padding-block:8px; line-height:1.3;}
 .sunny-cd a:focus-visible {outline:2px solid var(--shop-gold); outline-offset:3px;}
 @media (max-width:740px) {.sunny-cd__grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (prefers-reduced-motion:reduce) {.sunny-cd .sunny-mini-card {transition:none;} .sunny-cd .sunny-mini-card:hover {transform:none;}}
@@ -182,31 +183,32 @@
       <h2 class="sunny-shop__heading" id="cd-heading" data-de="Musik auf CD" data-is="Tónlist á geisladiski">Music on CD</h2>
       <p class="sunny-shop__intro" data-de="Hol dir Sunnys Alben auf CD mit Booklet. Bestellung und Versand laufen direkt über elasticStage." data-is="Fáðu plötur Sunny á geisladiski með bæklingi. Pöntun og sending fara fram hjá elasticStage.">Get Sunny’s albums on CD with a booklet. Orders and shipping are handled by elasticStage.</p>
       <div class="sunny-mini__grid sunny-cd__grid">
-    <a class="sunny-mini-card" id="cd-svarnett" href="https://elasticstage.com/sunnyeldr/releases/svarnett-album" aria-labelledby="cd-svarnett-name cd-svarnett-buy">
+    <a class="sunny-mini-card" id="cd-svarnett" href="https://elasticstage.com/sunnyeldr/releases/svarnett-album" aria-labelledby="cd-svarnett-name cd-svarnett-price">
       <span class="sunny-mini-card__media"><img class="sunny-cd__cover" src="assets/sunny-home/cds/svarnett.webp" width="451" height="400" loading="lazy" decoding="async" alt=""></span>
       <span class="sunny-mini-card__body">
         <span class="sunny-mini-card__design" data-de="CD mit Booklet" data-is="Geisladiskur með bæklingi">CD + booklet</span>
         <span class="sunny-mini-card__title" id="cd-svarnett-name">SVARNETT</span>
-        <span class="sunny-cd__buy" id="cd-svarnett-buy" data-de="CD kaufen ↗" data-is="Kaupa geisladisk ↗">Buy CD ↗</span>
+        <span class="sunny-cd__price" id="cd-svarnett-price" data-de="18,40 €" data-is="18,40 €">€18.40</span>
       </span>
     </a>
-    <a class="sunny-mini-card" id="cd-pulse" href="https://elasticstage.com/sunnyeldr/releases/pulse-album" aria-labelledby="cd-pulse-name cd-pulse-buy">
+    <a class="sunny-mini-card" id="cd-pulse" href="https://elasticstage.com/sunnyeldr/releases/pulse-album" aria-labelledby="cd-pulse-name cd-pulse-price">
       <span class="sunny-mini-card__media"><img class="sunny-cd__cover" src="assets/sunny-home/cds/pulse.webp" width="451" height="400" loading="lazy" decoding="async" alt=""></span>
       <span class="sunny-mini-card__body">
         <span class="sunny-mini-card__design" data-de="CD mit Booklet" data-is="Geisladiskur með bæklingi">CD + booklet</span>
         <span class="sunny-mini-card__title" id="cd-pulse-name">PULSE</span>
-        <span class="sunny-cd__buy" id="cd-pulse-buy" data-de="CD kaufen ↗" data-is="Kaupa geisladisk ↗">Buy CD ↗</span>
+        <span class="sunny-cd__price" id="cd-pulse-price" data-de="18,40 €" data-is="18,40 €">€18.40</span>
       </span>
     </a>
-    <a class="sunny-mini-card" id="cd-eldrheim" href="https://elasticstage.com/sunnyeldr/releases/eldrheim-album" aria-labelledby="cd-eldrheim-name cd-eldrheim-buy">
+    <a class="sunny-mini-card" id="cd-eldrheim" href="https://elasticstage.com/sunnyeldr/releases/eldrheim-album" aria-labelledby="cd-eldrheim-name cd-eldrheim-price">
       <span class="sunny-mini-card__media"><img class="sunny-cd__cover" src="assets/sunny-home/cds/eldrheim.webp" width="451" height="400" loading="lazy" decoding="async" alt=""></span>
       <span class="sunny-mini-card__body">
         <span class="sunny-mini-card__design" data-de="CD mit Booklet" data-is="Geisladiskur með bæklingi">CD + booklet</span>
         <span class="sunny-mini-card__title" id="cd-eldrheim-name">ELDRHEIM</span>
-        <span class="sunny-cd__buy" id="cd-eldrheim-buy" data-de="CD kaufen ↗" data-is="Kaupa geisladisk ↗">Buy CD ↗</span>
+        <span class="sunny-cd__price" id="cd-eldrheim-price" data-de="18,40 €" data-is="18,40 €">€18.40</span>
       </span>
     </a>
       </div>
+      <p class="sunny-cd__note" data-de="CD-Preise für Deutschland. Versand und Preise für andere Länder bei elasticStage." data-is="Verð miðast við Þýskaland. Sendingarkostnaður og verð fyrir önnur lönd á elasticStage.">CD prices for Germany. See elasticStage for shipping and prices in other countries.</p>
       <a class="sunny-mini__cta sunny-cd__all" href="https://elasticstage.com/sunnyeldr" data-de="Alle CDs bei elasticStage ↗" data-is="Allir geisladiskar hjá elasticStage ↗">All CDs on elasticStage ↗</a>
     </div>
   </section>
