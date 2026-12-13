@@ -27,7 +27,11 @@
       if (filters.length) card.hidden = selectedFilter !== "all" && card.dataset.shopCategory !== selectedFilter;
       if (!card.hidden) visible++;
       const formatter = language === "en" ? money : new Intl.NumberFormat(language === "de" ? "de-DE" : "is-IS", {style: "currency", currency: "EUR"});
-      card.querySelector("[data-shop-price]").textContent = formatter.format(Number(card.querySelector('input[name="variant"]:checked')?.dataset.shopPriceValue || card.dataset.shopPrice));
+      const chosen = card.querySelector('input[name="variant"]:checked');
+      const sizePrices = new Set([...card.querySelectorAll('input[name="variant"]')].map(input => input.dataset.shopPriceValue).filter(Boolean));
+      // prices depend on the size: show the lowest price as "from" until a size is chosen
+      const fromPrefix = !chosen && (sizePrices.size > 1 || card.dataset.shopPriceVaries === "true") ? {en: "from ", de: "ab ", is: "frá "}[language] : "";
+      card.querySelector("[data-shop-price]").textContent = fromPrefix + formatter.format(Number(chosen?.dataset.shopPriceValue || card.dataset.shopPrice));
     }
     count.textContent = language === "de" ? `${visible} Artikel` : language === "is" ? `${visible} vörur` : `${visible} ${visible === 1 ? "item" : "items"}`;
     for (const filter of filters) filter.setAttribute("aria-pressed", String(filter.dataset.shopFilter === selectedFilter));
